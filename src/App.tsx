@@ -1,7 +1,24 @@
 import "./stylesheets/fontsetup.css";
 import "./stylesheets/App.css";
 import { isLocalStorageAvailable } from "./utils/localStorageUtil";
-
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import NotFoundPage from "./pages/NotFoundPage";
+const AppRouter = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route path="/">
+        <Route index element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </>,
+  ),
+);
 const App = () => {
   if (isLocalStorageAvailable()) {
     if (process.env.NODE_ENV === "development")
@@ -15,17 +32,7 @@ const App = () => {
       );
     }
   }
-  return (
-    <div className="content">
-      <h1>naftusdev</h1>
-      <p>Also known as: naftpunk1337, nafta</p>
-      <div className="contact">
-        <a className="icons" href="https://github.com/naftusdev" type="button">
-          <i className="bi bi-github"></i>
-        </a>
-      </div>
-    </div>
-  );
+  return <RouterProvider router={AppRouter} />;
 };
 
 export default App;

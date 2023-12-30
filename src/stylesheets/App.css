@@ -45,3 +45,7 @@ body {
   color: #fff;
   letter-spacing: 1rem;
 }
+a {
+  text-transform: none;
+  color: darkmagenta;
+}
