@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+**.config.**
+.gitignore
+README.md
+tsconfig.json
+node_modules
+**.d.**
+fonts
+dist
+build
