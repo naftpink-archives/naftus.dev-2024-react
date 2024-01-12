@@ -6,9 +6,9 @@
     "name": "naftusdev"
   },
   "scripts": {
-    "start": "rsbuild dev --open",
+    "start": "rsbuild preview",
     "build": "rsbuild build",
-    "preview": "rsbuild preview",
+    "dev": "rsbuild preview",
     "prettier": "pnpm exec prettier . --write"
   },
   "dependencies": {
