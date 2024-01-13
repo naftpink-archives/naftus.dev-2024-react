@@ -6,11 +6,11 @@ import { disableReactDevTools } from "@fvilers/disable-react-devtools";
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 
 if (process.env.NODE_ENV !== "development") {
-  disableReactDevTools();
+    disableReactDevTools();
 }
 
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+    <React.StrictMode>
+        <App />
+    </React.StrictMode>,
 );
