@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const HomePage: React.FC = () => {
     return (
@@ -6,13 +7,13 @@ const HomePage: React.FC = () => {
             <h1>naftusdev</h1>
             <p>Also known as: naftpunk1337, nafta</p>
             <div className="contact">
-                <a
+                <Link
                     className="icons"
-                    href="https://github.com/naftusdev"
+                    to="https://github.com/naftusdev"
                     type="button"
                 >
                     <i className="bi bi-github"></i>
-                </a>
+                </Link>
             </div>
         </div>
     );

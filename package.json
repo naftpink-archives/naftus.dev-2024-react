@@ -8,7 +8,7 @@
     "scripts": {
         "start": "rsbuild preview",
         "build": "rsbuild build",
-        "dev": "rsbuild preview",
+        "dev": "rsbuild dev",
         "prettier": "pnpm exec prettier . --write"
     },
     "dependencies": {
