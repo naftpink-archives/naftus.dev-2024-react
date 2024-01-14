@@ -48,8 +48,11 @@ body {
     color: #fff;
     letter-spacing: 1rem;
 }
+.contact a i{
+    font-size: 3.6rem;
+}
 a {
     text-transform: none;
-    font-size: 3.6rem;
+    text-decoration: none;
     color: var(--link-color);
 }
