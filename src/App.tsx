@@ -1,7 +1,7 @@
 import "./stylesheets/fontsetup.css";
 import "./stylesheets/App.css";
 //import { isLocalStorageAvailable } from "./utils/localStorageUtil";
-import {NotFoundRoute, RouterProvider} from "@tanstack/react-router";
+import { NotFoundRoute, RouterProvider } from "@tanstack/react-router";
 
 import { Outlet, RootRoute, Route, Router } from "@tanstack/react-router";
 import HomePage from "./pages/HomePage";
@@ -33,9 +33,9 @@ const aboutRoute = new Route({
 
 const notFoundRoute = new NotFoundRoute({
     getParentRoute: () => rootRoute,
-    component: function NotFound(){
-       return <NotFoundPage/>
-   }
+    component: function NotFound() {
+        return <NotFoundPage />;
+    },
 });
 
 const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
