@@ -23,14 +23,6 @@ const indexRoute = new Route({
     },
 });
 
-const aboutRoute = new Route({
-    getParentRoute: () => rootRoute,
-    path: "/about",
-    component: function About() {
-        return <div className="p-2">Hello from About!</div>;
-    },
-});
-
 const notFoundRoute = new NotFoundRoute({
     getParentRoute: () => rootRoute,
     component: function NotFound() {
@@ -38,7 +30,7 @@ const notFoundRoute = new NotFoundRoute({
     },
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
+const routeTree = rootRoute.addChildren([indexRoute]);
 
 const router = new Router({ routeTree, notFoundRoute: notFoundRoute });
 
