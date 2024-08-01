@@ -1,16 +1,33 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import { disableReactDevTools } from "@fvilers/disable-react-devtools";
+import React, { StrictMode } from 'react'
+import ReactDOM from 'react-dom/client'
+import { RouterProvider, createRouter } from '@tanstack/react-router'
+import "./stylesheets/fontsetup.css";
 
-const root = ReactDOM.createRoot(document.getElementById("root")!);
+import "./stylesheets/App.css";
 
-if (process.env.NODE_ENV !== "development") {
-    disableReactDevTools();
+import { routeTree } from './routeTree.gen'
+import NotFoundPage from './pages/NotFoundPage';
+import { disableReactDevTools } from '@fvilers/disable-react-devtools';
+
+
+if(process.env.NODE_ENV !== "development"){
+    disableReactDevTools()
 }
 
-root.render(
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>,
-);
+const router = createRouter({ routeTree, defaultNotFoundComponent: () => <NotFoundPage/> })
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
+
+const rootElement = document.getElementById('root')!
+if (!rootElement.innerHTML) {
+  const root = ReactDOM.createRoot(rootElement)
+  root.render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  )
+}
