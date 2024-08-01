@@ -5,7 +5,7 @@ const HomePage: React.FC = () => {
     return (
         <div className="content">
             <h1>naftusdev</h1>
-            <p>Permanently offline for now</p>
+            <p>Web developer, software developer</p>
         </div>
     );
 };
